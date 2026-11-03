@@ -1,5 +1,7 @@
 # Swing 3 — incremental SQL learning backup
 
+> **Correction notice — 4 November 2026:** This is a historical pre-correction snapshot. Martin confirmed four nights in LA6; thermal assistance was part of that front, with no confirmed per-night allocation. The saved links for thermal support in shifts 6–9 must not be interpreted as confirmed daily presence or additional nights. See [study status](../../../../docs/observational-study/status.md). No correction migration has been executed by this repository update.
+
 This folder preserves the SQL load and subsequent narrative correction requested by Martin on 17 October 2026. Spanish source narratives are retained; documentation is in English.
 
 ## Scope
@@ -39,7 +41,7 @@ Case key: ROL-DL01-A-S03-202610. Five day shifts and five night shifts; last shi
 - Activity descriptions hold the shared work-front scope.
 - WorkShift.operational_summary provides one narrative per shift.
 - Daily narratives distribute emphasis across reported recurring routines. They are **not independently evidenced daily task logs**.
-- Thermal-support links for shifts 6–9 identify the possible period, not four measured interventions.
+- Thermal-support links for shifts 6–9 are a historical modelling choice under correction. Period-level recollection does not justify those exact shift links.
 - Four activities and fourteen links are not repair counts or productivity metrics.
 - Whiteboard text documents planned work and communicated context, not proof of completed tasks or compliance.
 - The user confirmed adopting board nomenclature LB5/RB5, LA6 and LC7/RC7.

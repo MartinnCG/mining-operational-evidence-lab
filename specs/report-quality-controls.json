@@ -1,0 +1,128 @@
+{
+  "spec_id": "MININGLAB-REPORT-QUALITY-CONTROLS",
+  "version": "1.0.0",
+  "status": "requirements_not_execution_evidence",
+  "scope": "Four-case observational report: Hail Creek and Rolleston S01-S03.",
+  "relationship_to_analytics_spec": "Companion controls. The archived Rolleston analytics specification is a proposed analytical contract, not proof of implemented columns, measured events or approved deployment. Its three-page visual plan is not an instruction to remove the current six-page study.",
+  "language": {
+    "report": "en-AU",
+    "original_sources": "preserve"
+  },
+  "corrections": [
+    {
+      "id": "LA6-001",
+      "case_code": "ROL-DL01-A-S03-202610",
+      "confirmed_distinct_night_shifts": 4,
+      "thermal_support_occurred": true,
+      "thermal_support_shift_ids": null,
+      "rule": "Thermal assistance is support within LA6, not four additional nights or a separate work front. Do not distribute it across all four nights without source support.",
+      "execution_status": "not_verified"
+    },
+    {
+      "id": "HC-BLADES-001",
+      "rule": "Martin recalled more than 40 blades over three days. Preserve as a participant estimate if used; do not present it as an independently verified exact count or as entirely unavailable."
+    }
+  ],
+  "semantic_rules": [
+    "Worked shifts, activity IDs, activity-shift links and dependency narratives are different units.",
+    "Concurrent activities do not create additional worked shifts.",
+    "Normalize work fronts with source-backed mappings; do not change technical codes by inference.",
+    "A period-level account must not be expanded into daily observations.",
+    "Activity categories in the proposed dictionary are not automatically equivalent to existing ops.Activity records.",
+    "Do not reclassify existing dependency narratives as identifiable events without supporting evidence.",
+    "Multiple derivatives of one account are not independent corroboration.",
+    "Missing evidence is not evidence of absence; NULL and zero must remain distinct.",
+    "Observed completion is not technical acceptance.",
+    "Do not infer personal tool operation, fire-watch or confined-space duties from a team description.",
+    "Audit repeated claims across SQL, scripts, evidence matrix, translations, measures and report text.",
+    "Do not use activity/link counts to rank effort or productivity between differently documented swings."
+  ],
+  "baseline": {
+    "status": "historical_pre_correction_not_target",
+    "case_order": [
+      "Rolleston S01",
+      "Hail Creek",
+      "Rolleston S02",
+      "Rolleston S03"
+    ],
+    "columns": [
+      "shifts",
+      "activities",
+      "assignments",
+      "dependencies",
+      "contexts"
+    ],
+    "rows": [
+      [
+        10,
+        8,
+        12,
+        5,
+        5
+      ],
+      [
+        9,
+        4,
+        9,
+        0,
+        5
+      ],
+      [
+        9,
+        8,
+        10,
+        1,
+        5
+      ],
+      [
+        10,
+        4,
+        14,
+        5,
+        8
+      ]
+    ],
+    "totals": [
+      38,
+      24,
+      45,
+      11,
+      23
+    ]
+  },
+  "release_gates": [
+    "No incomplete-table warning after a successful refresh.",
+    "Investigate blank assignment measures and their upstream tables; never replace unexplained blanks with zero.",
+    "Reconcile corrected source counts with live DAX and actual visual row filters.",
+    "Verify four distinct LA6 night shifts without extra thermal-support coverage.",
+    "Audit all cases for unsupported temporal expansion.",
+    "Verify each case table contains only its intended IDs.",
+    "Do not test a visual using filters that the visual itself does not apply.",
+    "PDF essential outcomes must be readable without scrolling or clipping.",
+    "All reader-visible content must be English with editorial field labels.",
+    "Inspect the real rendered output; JSON validation is not visual validation."
+  ],
+  "delivery": {
+    "main_pages": [
+      "Study Overview",
+      "Operational Overview",
+      "Cross-case Findings",
+      "Rolleston | Field Study",
+      "Hail Creek | Field Study",
+      "Implications & Next Steps"
+    ],
+    "required": [
+      "Exact active PBIP path",
+      "Source-backed issue register",
+      "Before/after count reconciliation",
+      "SQL and DAX test results",
+      "Recoverable full project backup",
+      "Rendered PDF or explicit rendering blocker"
+    ]
+  },
+  "write_boundary": {
+    "development_database": "MiningLab_Dev_Codex",
+    "protected_database": "MiningLab",
+    "rule": "Use only previously authorized development write access; preserve before-images and transaction rollback. Do not bypass permissions."
+  }
+}

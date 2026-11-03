@@ -1,5 +1,9 @@
 # Mining Operational Evidence Lab
 
+> **Backup branch update — 4 November 2026:** The observational SQL/Power BI study has progressed beyond the original synthetic roadmap below. See [current study and backup status](docs/observational-study/status.md), [saved analytics specification](specs/rolleston_analytics_spec_v1.json), and [report quality controls](specs/report-quality-controls.json). The latest reviewed PDF has unresolved data-load defects. Current local PBIP files and a complete database export are not yet backed up here.
+
+> The sections below preserve the original synthetic-lab scope. Personal-experience backups on this branch are a separate, explicitly identified workstream; they must not be labelled synthetic or employer-verified.
+
 A learning and portfolio repository that turns mining shutdown experience into reproducible, synthetic data and system-design case studies.
 
 ## Purpose
