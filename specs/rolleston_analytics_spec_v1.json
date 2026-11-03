@@ -1,0 +1,430 @@
+{
+  "spec_id": "MININGLAB-ROLLESTON-ANALYTICS-V1.0",
+  "version": "1.0.0",
+  "status": "methodology_approved_data_unvalidated",
+  "language": "en-AU",
+  "mission": "Audit and improve the isolated Rolleston DL01 PBIP using evidence-based operational analytics; never invent source records, outcomes, durations, or statistics.",
+  "research": {
+    "design": "retrospective observational descriptive exploratory single-case study",
+    "primary_question": "How did directly executed or supported TA/Firewatcher activities evolve across documented Rolleston DL01 shifts and swings, and what observable relationships existed among task sequence, operational dependencies, and verified component-state changes?",
+    "questions": {
+      "RQ1": "Distribution of primary and secondary activities across shifts and swings",
+      "RQ2": "Continuity and transitions of documented tasks between shifts",
+      "RQ3": "Verified changes in equipment/component/work-area state",
+      "RQ4": "Documented dependencies, restrictions, and observed effects",
+      "RQ5": "Exploratory patterns relevant to future shutdown preparation; not causal claims"
+    },
+    "population_scope": "User-executed or supported tasks and immediately relevant team context only; not entire shutdown",
+    "unit_of_analysis": "worked_shift",
+    "nested_units": [
+      "activity_shift",
+      "verified_work_step",
+      "dependency_observation"
+    ],
+    "organization": [
+      "swing",
+      "shift",
+      "activity",
+      "step"
+    ]
+  },
+  "known_workspace": {
+    "production_database": "MiningLab",
+    "development_database": "MiningLab_Dev_Codex",
+    "existing_ops_tables": [
+      "ShutdownCase",
+      "WorkShift",
+      "Activity",
+      "ActivityShift",
+      "DependencyObservation",
+      "CaseContext"
+    ],
+    "development_pbip": "MiningLab_Rolleston_S01_OperationalOverview_Dev/MiningLab_Rolleston_S01.pbip",
+    "note": "Paths are contextual clues; verify on disk before use. Never modify production database or original PBIX."
+  },
+  "evidence_policy": {
+    "allowed": [
+      "personal notes",
+      "roster",
+      "dated photos",
+      "non-confidential documents",
+      "direct observation",
+      "received pre-start/instruction with origin indicated",
+      "public technical references as general context only"
+    ],
+    "statuses": [
+      "confirmed",
+      "reconstructed",
+      "uncertain",
+      "unavailable"
+    ],
+    "origins": [
+      "direct_observation",
+      "received_information",
+      "retrospective_reconstruction",
+      "external_context"
+    ],
+    "rules": [
+      "Evidence strength is claim-specific; a photo does not prove duration or sequence without corroboration.",
+      "External public sources cannot prove Rolleston events.",
+      "Missing records must never be interpreted as absence.",
+      "Unknown and confirmed absent must remain distinct.",
+      "Do not expose identifiable personnel or confidential company details.",
+      "Flag content requiring disclosure review before external sharing."
+    ]
+  },
+  "logical_dictionary": [
+    {
+      "name": "swing_id",
+      "grain": "swing",
+      "definition": "Unique documented Rolleston work period"
+    },
+    {
+      "name": "shift_id",
+      "grain": "shift",
+      "definition": "Unique worked shift; no duplicate for multiple activities"
+    },
+    {
+      "name": "shift_date",
+      "grain": "shift",
+      "definition": "Shift start date confirmed by roster where available"
+    },
+    {
+      "name": "shift_type",
+      "grain": "shift",
+      "definition": "Day/Night according to verified roster"
+    },
+    {
+      "name": "shift_role",
+      "grain": "shift",
+      "definition": "TA, Firewatcher or both as evidenced; does not imply both on each task"
+    },
+    {
+      "name": "shift_completeness",
+      "grain": "shift",
+      "definition": "Completeness based on explicit assessed criteria, not subjective score"
+    },
+    {
+      "name": "activity_id",
+      "grain": "activity",
+      "definition": "Normalized category with inclusion and exclusion criteria"
+    },
+    {
+      "name": "activity_shift",
+      "grain": "activity_shift",
+      "definition": "Unique shift-category association for presence measures"
+    },
+    {
+      "name": "activity_priority",
+      "grain": "activity_shift",
+      "definition": "Primary, secondary or indeterminate; at most one primary per shift"
+    },
+    {
+      "name": "primary_activity_basis",
+      "grain": "activity_shift",
+      "definition": "Documented reasoning for primary designation"
+    },
+    {
+      "name": "participation",
+      "grain": "activity_shift",
+      "definition": "Executed or supported; observed-only excluded from own activity counts"
+    },
+    {
+      "name": "work_area",
+      "grain": "activity_shift",
+      "definition": "Documented area, with sensitive details reviewed"
+    },
+    {
+      "name": "equipment_category",
+      "grain": "activity_shift",
+      "definition": "Actual equipment/component identified"
+    },
+    {
+      "name": "tool_category",
+      "grain": "activity_shift",
+      "definition": "Actually used or directly observed tool; never inferred from typical procedure"
+    },
+    {
+      "name": "sequence_position",
+      "grain": "work_step",
+      "definition": "Ordinal verified ordering; no fabricated timestamps"
+    },
+    {
+      "name": "work_step",
+      "grain": "work_step",
+      "definition": "Documented action within an activity"
+    },
+    {
+      "name": "state_before",
+      "grain": "state_transition",
+      "definition": "Verified prior component or area state"
+    },
+    {
+      "name": "state_after",
+      "grain": "state_transition",
+      "definition": "Verified subsequent state; missing is unknown"
+    },
+    {
+      "name": "duration_min_est",
+      "grain": "observation",
+      "definition": "Evidence-based lower duration estimate, nullable"
+    },
+    {
+      "name": "duration_max_est",
+      "grain": "observation",
+      "definition": "Evidence-based upper duration estimate, nullable and >= lower"
+    },
+    {
+      "name": "duration_basis",
+      "grain": "observation",
+      "definition": "Source and reasoning for duration range"
+    },
+    {
+      "name": "dependency_id",
+      "grain": "dependency_observation",
+      "definition": "Unique identifiable dependency instance"
+    },
+    {
+      "name": "dependency_category",
+      "grain": "dependency_observation",
+      "definition": "Coordination, tools/equipment, materials, access, safety, other or unknown"
+    },
+    {
+      "name": "dependency_nature",
+      "grain": "dependency_observation",
+      "definition": "Normal dependency, observed constraint or indeterminate"
+    },
+    {
+      "name": "operational_effect",
+      "grain": "dependency_effect",
+      "definition": "Observed wait, interruption, resequencing, reassignment, none confirmed, unknown; multiple allowed"
+    },
+    {
+      "name": "cause_status",
+      "grain": "dependency_observation",
+      "definition": "Confirmed, hypothesis or unknown"
+    },
+    {
+      "name": "evidence_origin",
+      "grain": "claim",
+      "definition": "Direct, received, reconstructed or external context"
+    },
+    {
+      "name": "evidence_reference",
+      "grain": "claim",
+      "definition": "Traceable non-confidential source reference"
+    },
+    {
+      "name": "evidence_status",
+      "grain": "claim",
+      "definition": "Confirmed, reconstructed, uncertain, unavailable"
+    },
+    {
+      "name": "record_completeness",
+      "grain": "claim_or_shift",
+      "definition": "Complete, partial or unknown under documented criteria"
+    },
+    {
+      "name": "confidentiality_status",
+      "grain": "claim",
+      "definition": "Shareable, review_required or exclude"
+    }
+  ],
+  "coding_rules": {
+    "R01": "One unique primary record per worked shift",
+    "R02": "At most one primary activity per shift; unresolved stays indeterminate",
+    "R03": "Distinct activity category counted once per shift for presence; separate interventions only when evidenced",
+    "R04": "Only executed/supported tasks count as personal participation",
+    "R05": "Photo/roster reconstruction must retain uncertainty",
+    "R06": "Ordinal steps only; no fabricated clock times",
+    "R07": "Primary designation uses recorded evidence and rationale, not automatic duration",
+    "R08": "Shift role not automatically activity role",
+    "R09": "Do not infer tools from external process descriptions",
+    "R10": "Duration is nullable interval, not point estimate",
+    "R11": "Do not sum overlapping/uncertain durations or claim productivity/downtime",
+    "R12": "Evidence assigned per claim",
+    "R13": "Dependency observation represents identifiable condition",
+    "R14": "Normal dependency is not automatically a constraint",
+    "R15": "Record observation source and context",
+    "R16": "Effects observed versus hypothesized remain separate",
+    "R17": "Waiting time retained as estimated interval",
+    "R18": "Confirmed cause separated from hypothesis",
+    "R19": "Deduplicate repeated accounts of same condition",
+    "R20": "No recorded restriction does not imply no restriction",
+    "R21": "Component state change requires traceable before/after evidence",
+    "R22": "No aggregate company or crew performance conclusions from partial personal evidence"
+  },
+  "measure_contracts": [
+    {
+      "id": "documented_shifts",
+      "formula": "DISTINCTCOUNT(eligible shift_id)",
+      "denominator": "none",
+      "interpretation": "documented worked shifts"
+    },
+    {
+      "id": "roster_coverage",
+      "formula": "documented roster-matched shifts / all verifiable worked roster shifts",
+      "denominator": "verifiable worked roster shifts",
+      "gate": "verified complete roster"
+    },
+    {
+      "id": "activity_presence",
+      "formula": "count of evaluable shifts with activity present",
+      "denominator": "none",
+      "gate": "tri-state presence recorded"
+    },
+    {
+      "id": "activity_coverage",
+      "formula": "activity-present evaluable shifts / activity-evaluable shifts",
+      "denominator": "activity-evaluable shifts",
+      "gate": "explicit evaluability criteria and nonzero denominator"
+    },
+    {
+      "id": "activity_diversity",
+      "formula": "distinct documented activity categories per eligible shift",
+      "denominator": "eligible shifts",
+      "warning": "not effort or productivity"
+    },
+    {
+      "id": "primary_activity_distribution",
+      "formula": "shifts with each verified primary activity / shifts with verified primary designation",
+      "denominator": "shifts with verified primary designation",
+      "warning": "report indeterminate shifts separately"
+    },
+    {
+      "id": "task_continuity",
+      "formula": "count of traceable task IDs appearing in consecutive observed shifts",
+      "denominator": "none",
+      "warning": "not continuous execution"
+    },
+    {
+      "id": "verified_state_transitions",
+      "formula": "count of unique before-after state transitions with evidence",
+      "denominator": "none",
+      "gate": "both states verified"
+    },
+    {
+      "id": "documented_constraints",
+      "formula": "count distinct dependency IDs with verified observed effect",
+      "denominator": "none",
+      "warning": "not shutdown-wide restriction incidence"
+    },
+    {
+      "id": "wait_intervals",
+      "formula": "display individual lower/upper bounds only",
+      "denominator": "none",
+      "warning": "no total downtime"
+    }
+  ],
+  "statistical_policy": {
+    "default": [
+      "frequency",
+      "distinct count",
+      "conditional proportion",
+      "coverage",
+      "cross-tabulation",
+      "ordinal sequence",
+      "evidence completeness"
+    ],
+    "comparisons": [
+      "swing",
+      "day_night"
+    ],
+    "comparison_gate": [
+      "comparable observation scope",
+      "documented denominators",
+      "adequate coverage",
+      "no implicit independent sampling assumptions"
+    ],
+    "not_default": [
+      "confidence intervals",
+      "p-values",
+      "regression",
+      "correlation",
+      "forecasting",
+      "causal inference",
+      "productivity KPI",
+      "downtime total"
+    ],
+    "sampling_warning": "Convenience observational data; clustered repeated shifts and partial documentation; no generalization to full shutdown."
+  },
+  "visual_plan": [
+    {
+      "page": "Operational Overview",
+      "audience": "shutdown coordinator and supervisor",
+      "visuals": [
+        "evidence coverage",
+        "activity distribution",
+        "swing comparison if supported",
+        "documented observations"
+      ]
+    },
+    {
+      "page": "Execution & Progression",
+      "audience": "maintenance planning",
+      "visuals": [
+        "activity by shift matrix",
+        "verified ordinal steps",
+        "task continuity",
+        "verified component state transitions"
+      ]
+    },
+    {
+      "page": "Dependencies & Evidence Quality",
+      "audience": "planning and technical reviewer",
+      "visuals": [
+        "documented dependency categories",
+        "observed effects",
+        "evidence source/status",
+        "missingness and uncertainty"
+      ]
+    }
+  ],
+  "implementation": {
+    "mode": "autonomous_in_isolated_development_only",
+    "sequence": [
+      "verify workspace and create git checkpoint",
+      "inspect source SQL schema and data, PBIP TMDL DAX PBIR and filters",
+      "audit existing measures and visuals with evidence provenance",
+      "produce mapping logical dictionary to physical columns and gap analysis",
+      "propose additive migration only if necessary; never silently alter source",
+      "implement only supported measures and visuals",
+      "run SQL reconciliation and DAX tests, validate relationship/filter context",
+      "validate PBIR structural integrity and actual rendered layout where possible",
+      "produce short executive readout and detailed audit"
+    ],
+    "blockers": [
+      "SQL unavailable and imported model not independently verifiable",
+      "missing source evidence for proposed statistic",
+      "confidentiality review required",
+      "unknown roster coverage"
+    ],
+    "on_blocker": "Report specific limitation and continue independent safe tasks; never fill gaps with fabricated values.",
+    "protected_assets": [
+      "production MiningLab database",
+      "original PBIX",
+      "prephase backup"
+    ],
+    "acceptance_criteria": [
+      "all displayed values reconcile with verified records",
+      "zero invented observations",
+      "missing is not zero",
+      "all denominators documented",
+      "no misleading duration/productivity claims",
+      "uncertainty visible",
+      "readable executive layout",
+      "evidence provenance traceable",
+      "no production mutation"
+    ]
+  },
+  "deliverables": [
+    "visual audit",
+    "logical-to-physical data dictionary",
+    "measure dictionary with DAX and denominators",
+    "validated development PBIP",
+    "SQL/DAX reconciliation log",
+    "methodology and limitations",
+    "1-2 page stakeholder-ready draft subject to disclosure review",
+    "portfolio-oriented technical documentation"
+  ]
+}
