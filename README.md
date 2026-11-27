@@ -1,35 +1,10 @@
 # Mining Operational Evidence Lab
 
-A learning and portfolio repository that turns mining shutdown experience into reproducible, synthetic data and system-design case studies.
+How can an incoming supervisor see what changed on the previous shift,
+what is blocking work and who owns the next action?
 
-## Purpose
-
-This repository translates field learning from Queensland mining and shutdown environments into inspectable system-design artifacts. Its first analytical question is:
-
-> Can a shutdown handover preserve work-front state, interruptions, ownership, evidence gaps, and next actions without claiming safety, permit, or operational authority?
-
-The repository uses named sites only as public professional context. It does not publish real operational records.
-
-## Practical question
-
-The project explores whether structured information can complement existing shutdown controls without replacing operational systems or site authority. A developed case should help examine whether it can:
-
-- reduce ambiguity when a work front changes hands;
-- expose missing, stale, or conflicting evidence before it becomes a decision problem;
-- make blockers, ownership, and next actions easier to understand;
-- compare recurring information-friction patterns across shutdowns;
-- preserve an auditable path from observation to metric and conclusion.
-
-Every artifact must connect to a decision, a user, and an inspectable measure. Technical work without a plausible operational use does not pass the value gate.
-
-## Audience model
-
-This repository serves two deliberately separate audiences:
-
-1. **Portfolio audience:** recruiters, technical readers, and companies interested in Martin's progression across field experience, data science and system design.
-2. **Operational persona inside a synthetic case:** an incoming supervisor who must understand a work front in under one minute.
-
-The repository is a portfolio record, not a claim that any mine currently operates this system.
+This portfolio project explores those questions through synthetic shutdown
+case studies informed by field experience in Queensland mining.
 
 ## Evidence model
 
