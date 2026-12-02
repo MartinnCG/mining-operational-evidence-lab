@@ -6,6 +6,18 @@ what is blocking work and who owns the next action?
 This portfolio project explores those questions through synthetic shutdown
 case studies informed by field experience in Queensland mining.
 
+## December 2026 — Operational Reporting Milestone
+
+- Structured personal operational observations across three mining sites, eight shutdown cases and 62 recorded shifts.
+- Developed a relational data model using SQL Server and Power BI.
+- Produced a two-page executive brief and a 23-page technical report.
+- Shared both deliverables privately with a mining industry contact.
+- Documented evidence traceability, analytical scope and methodological limitations.
+
+**Status:** First operational reporting milestone delivered (3 December 2026).
+
+The reports and underlying personal observations remain outside this public repository. This milestone records independent project work and private delivery, not employer commissioning, approval, adoption or production deployment. The public synthetic case register and roadmap below remain separate from the private reporting dataset.
+
 ## Evidence model
 
 Every published statement or artifact belongs to one explicit class:
@@ -97,7 +109,7 @@ See [Confidentiality and Claims Boundary](docs/confidentiality-and-claims-bounda
 
 ## Status
 
-Foundation and case definition in progress. No production deployment, employer endorsement, or real operational dataset is claimed.
+First private operational reporting milestone delivered. Public synthetic case development remains in progress. No production deployment, employer endorsement, or publication of a real operational dataset is claimed.
 
 ## License
 
