@@ -1,5 +1,7 @@
 # Mining Operational Evidence Lab
 
+**Lifecycle (2027-01-01):** Maintenance. Existing reporting and synthetic cases are preserved; M2 is deferred, not completed. No new feature work is planned.
+
 How can an incoming supervisor see what changed on the previous shift,
 what is blocking work and who owns the next action?
 
